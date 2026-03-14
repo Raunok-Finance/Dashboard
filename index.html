@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Dashboard • colorful sections + icons</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f3fa 0%, #e2eaf6 100%);
+            min-height: 100vh;
+            padding: 2rem 1.8rem;
+        }
+
+        .dashboard {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* main header */
+        .main-header {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0a2540, #2b4c7c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            border-left: 12px solid #ff8c42;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* BIG RGB MARQUEE (made by Raunok) */
+        .rgb-marquee {
+            background: #102a3c;
+            border-radius: 60px;
+            margin: 1.5rem 0 2.5rem 0;
+            box-shadow: 0 20px 28px -10px #001d3d;
+            border: 2px solid #ffb347;
+            overflow: hidden;
+        }
+
+        .rgb-marquee marquee {
+            font-size: 3.5rem;          /* big */
+            font-weight: 800;
+            padding: 1.5rem 0;
+            color: white;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            background: transparent;
+            animation: rgbShift 3s linear infinite;
+            text-shadow: 0 0 20px currentColor;
+        }
+
+        @keyframes rgbShift {
+            0% { color: #ff6b6b; }
+            17% { color: #ffb86b; }
+            33% { color: #f9f96b; }
+            50% { color: #6bff6b; }
+            67% { color: #6bd0ff; }
+            83% { color: #c56bff; }
+            100% { color: #ff6b6b; }
+        }
+
+        /* ---- section style with distinct background colors ---- */
+        .section {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 50px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 25px 35px -14px rgba(0, 30, 60, 0.25);
+            border: 2px solid rgba(255,255,245,0.8);
+            transition: box-shadow 0.2s;
+        }
+
+        /* individual section color combos */
+        .section-regulatory {
+            background: rgba(255, 230, 225, 0.75);  /* soft coral */
+            border-left: 12px solid #c44536;
+        }
+        .section-commodities {
+            background: rgba(255, 245, 200, 0.75);  /* pale gold */
+            border-left: 12px solid #e6b422;
+        }
+        .section-research {
+            background: rgba(220, 235, 255, 0.8);   /* light lavender blue */
+            border-left: 12px solid #5d76cb;
+        }
+        .section-economic {
+            background: rgba(210, 245, 220, 0.8);   /* mint */
+            border-left: 12px solid #2e8b57;
+        }
+        .section-schemes {
+            background: rgba(255, 220, 240, 0.8);   ·light pink·
+            border-left: 12px solid #c44b8b;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 2.2rem;
+            font-weight: 650;
+            margin-bottom: 2rem;
+            color: #0f2b45;
+            border-bottom: 4px dashed rgba(0,0,0,0.15);
+            padding-bottom: 0.8rem;
+            letter-spacing: -0.3px;
+        }
+
+        .section-title i {
+            font-size: 2.5rem;
+            background: linear-gradient(145deg, #1e3a5f, #3a6ea5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* grid for cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.2rem;
+        }
+
+        /* card styling (bright, clean) */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 32px;
+            padding: 1rem 1.4rem;
+            transition: transform 0.2s, box-shadow 0.3s, background 0.2s;
+            box-shadow: 0 10px 20px -10px rgba(0,45,70,0.2);
+            border: 1px solid rgba(255,200,100,0.5);
+            display: flex;
+            align-items: center;
+            min-height: 80px;
+            backdrop-filter: blur(2px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            background: #ffffff;
+            border-color: #ff9f4b;
+            box-shadow: 0 28px 32px -14px #b26200;
+        }
+
+        .card a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #102b41;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .card a i {
+            font-size: 2rem;
+            min-width: 2.2rem;
+            text-align: center;
+            color: #c5540e;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .card:hover a i {
+            color: #a03b00;
+            transform: scale(1.12) rotate(2deg);
+        }
+
+        /* footnote */
+        .footnote {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 1rem;
+            background: #ffffffd0;
+            padding: 1rem 2.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(5px);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid #fdbb50;
+            color: #1f3a57;
+            font-weight: 500;
+        }
+
+        /* small tweak for CPI icon specific – use basket */
+        .fa-basket-shopping {
+            color: #2b7a4b;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h1 class="main-header">📈 INDIA FINANCIAL DASHBOARD</h1>
+
+        <!-- BIG RGB MARQUEE (Made by Raunok) -->
+        <div class="rgb-marquee">
+            <marquee behavior="scroll" direction="left" scrollamount="7">Made by Raunok ✦ Made by Raunok ✦ Made by Raunok ✦</marquee>
+        </div>
+
+        <!-- SECTION 1 – REGULATORY (coral) -->
+        <div class="section section-regulatory">
+            <div class="section-title"><i class="fas fa-gavel"></i> Regulatory & Oversight</div>
+            <div class="cards-grid">
+                <div class="card"><a href="https://www.sebi.gov.in/" target="_blank"><i class="fas fa-university"></i> SEBI</a></div>
+                <div class="card"><a href="https://www.rbi.org.in/" target="_blank"><i class="fas fa-rupee-sign"></i> RBI</a></div>
+                <div class="card"><a href="https://irdai.gov.in/" target="_blank"><i class="fas fa-umbrella"></i> IRDAI</a></div>
+                <div class="card"><a href="https://pfrda.org.in/" target="_blank"><i class="fas fa-lock"></i> PFRDA</a></div>
+                <div class="card"><a href="https://ibbi.gov.in/" target="_blank"><i class="fas fa-gavel"></i> IBBI</a></div>
+                <div class="card"><a href="https://www.mca.gov.in/content/mca/global/en/home.html" target="_blank"><i class="fas fa-building"></i> Min. Corporate Affairs</a></div>
+                <div class="card"><a href="https://www.cci.gov.in/" target="_blank"><i class="fas fa-scale-balanced"></i> Competition Commission</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 2 – COMMODITIES (gold) -->
+        <div class="section section-commodities">
+            <div class="section-title"><i class="fas fa-coins"></i> Commodities</div>
+            <div class="cards-grid">
+                <div class="card"><a href="https://in.investing.com/commodities/brent-oil" target="_blank"><i class="fas fa-oil-can"></i> Crude Oil</a></div>
+                <div class="card"><a href="https://in.investing.com/commodities/gold" target="_blank"><i class="fas fa-coins"></i> GOLD</a></div>
+                <div class="card"><a href="https://in.investing.com/commodities/silver" target="_blank"><i class="fas fa-coins"></i> SILVER</a></div>
+                <!-- Energy data remains in economic section, but could also live here; we keep original grouping -->
+            </div>
+        </div>
+
+        <!-- SECTION 3 – RESEARCH & ANALYSIS (lavender, no extra tag, Screener normal) -->
+        <div class="section section-research">
+            <div class="section-title"><i class="fas fa-flask"></i> Research & Analysis</div>
+            <div class="cards-grid">
+                <!-- Screener card without any research-purpose label (as requested) -->
+                <div class="card"><a href="https://www.screener.in/" target="_blank"><i class="fas fa-magnifying-glass"></i> Screener</a></div>
+                <!-- Money Control and News (both under research) -->
+                <div class="card"><a href="https://www.moneycontrol.com/" target="_blank"><i class="fas fa-newspaper"></i> Money Control</a></div>
+                <div class="card"><a href="https://in.investing.com/news" target="_blank"><i class="fas fa-newspaper"></i> News</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 4 – ECONOMIC & MARKET DATA (mint) – CPI icon fixed: now fa-basket-shopping -->
+        <div class="section section-economic">
+            <div class="section-title"><i class="fas fa-chart-line"></i> Economic & Market Data</div>
+            <div class="cards-grid">
+                <div class="card"><a href="https://www.sebi.gov.in/statistics/assets-managed.html" target="_blank"><i class="fas fa-chart-pie"></i> PMS AUM</a></div>
+                <div class="card"><a href="https://www.amfiindia.com/aum-data/average-aum" target="_blank"><i class="fas fa-chart-line"></i> Mutual Fund AUM</a></div>
+                <div class="card"><a href="https://www.sebi.gov.in/statistics/1392982252002.html" target="_blank"><i class="fas fa-database"></i> AIF DATA</a></div>
+                <!-- CPI with new basket icon (clear representation) -->
+                <div class="card"><a href="https://www.mospi.gov.in/themes/product/9-consumer-price-index-cpi" target="_blank"><i class="fas fa-basket-shopping"></i> Consumer Price Index</a></div>
+                <div class="card"><a href="https://www.mospi.gov.in/themes/product/6-gross-domestic-product" target="_blank"><i class="fas fa-chart-line"></i> GDP</a></div>
+                <div class="card"><a href="https://www.mospi.gov.in/themes/product/69-periodic-labour-force-survey-plfs" target="_blank"><i class="fas fa-briefcase"></i> Employment Updates</a></div>
+                <div class="card"><a href="https://www.mospi.gov.in/themes/product/60-energy-statistics" target="_blank"><i class="fas fa-bolt"></i> Energy</a></div>
+                <!-- NSDL -->
+                <div class="card"><a href="https://nsdl.co.in/" target="_blank"><i class="fas fa-database"></i> NSDL</a></div>
+            </div>
+        </div>
+
+        <!-- SECTION 5 – SCHEMES & SOCIAL SECURITY (light pink) -->
+        <div class="section section-schemes">
+            <div class="section-title"><i class="fas fa-hand-holding-heart"></i> Schemes & Social Security</div>
+            <div class="cards-grid">
+                <div class="card"><a href="https://www.pmjdy.gov.in/" target="_blank"><i class="fas fa-hand-holding-heart"></i> PMJDY</a></div>
+                <div class="card"><a href="https://financialservices.gov.in/beta/en/pmjjby" target="_blank"><i class="fas fa-heart"></i> PMJJBY</a></div>
+                <div class="card"><a href="https://financialservices.gov.in/beta/en/pmsby" target="_blank"><i class="fas fa-hand-holding"></i> PMSBM</a></div>
+                <div class="card"><a href="https://www.npscra.proteantech.in/scheme-details.php" target="_blank"><i class="fas fa-user-shield"></i> APY</a></div>
+                <!-- NPS with exact long URL -->
+                <div class="card"><a href="https://enps.nps-proteantech.in/eNPS/NationalPensionSystem.html?utm_source=google&utm_medium=cpc&utm_campaign=National_Pension_System_Phrase&utm_content=national_pension_system_Phrase&utm_term=national%20pension%20system&gad_source=1&gad_campaignid=23046257645&gbraid=0AAAAA9aZgkQXdX9ggDiLZaTDaEo4Iykng&gclid=CjwKCAjw687NBhB4EiwAQ645doi11ZDdFtTGm6etIiawTxPrfypYE-uPFAPUkrGpEfOBHS8I8M-QyRoC-KAQAvD_BwE" target="_blank"><i class="fas fa-piggy-bank"></i> NPS</a></div>
+                <!-- Sukanya (original session ID intact) -->
+                <div class="card"><a href="https://www.nsiindia.gov.in/(S(mtj4mcj4elmgwtmqbaqbfkyr))/InternalPage.aspx?Id_Pk=89" target="_blank"><i class="fas fa-child"></i> Sukanya Samriddhi Yojona</a></div>
+            </div>
+        </div>
+
+        <!-- reminder: all hyperlinks exactly as provided -->
+        <div class="footnote">
+            ⚡ This Website is made for educational purpose only. Best Regards -- Raunok⚡
+        </div>
+    </div>
+</body>
+</html>
